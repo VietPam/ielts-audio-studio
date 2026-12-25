@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+
+# Audio & generated outputs (stored on Google Drive, not in Git)
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+outputs/
+voice_bank/
+
+# Logs & local env
+*.log
+.env
+.ipynb_checkpoints/
+.DS_Store

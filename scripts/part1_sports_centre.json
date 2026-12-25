@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "episode_id": "part1_sports_centre",
+    "title": "IELTS Listening Part 1 — Riverside Sports Centre Membership",
+    "part": 1,
+    "mode": "practice",
+    "target_lufs": -16,
+    "model": "fishaudio/drama-3-int4"
+  },
+  "questions": [
+    {
+      "q": 1,
+      "prompt": "Applicant's surname: ________",
+      "answer": "MARTIN",
+      "note": "Spelled out letter-by-letter"
+    },
+    {
+      "q": 2,
+      "prompt": "Contact phone number: ________",
+      "answer": "07742 819 305",
+      "note": "UK mobile format (double seven)"
+    },
+    {
+      "q": 3,
+      "prompt": "Chosen membership plan: ________",
+      "answer": "Gold",
+      "note": "Distractor: Silver mentioned first, then upgraded to Gold"
+    },
+    {
+      "q": 4,
+      "prompt": "Monthly membership fee: £________",
+      "answer": "48",
+      "note": "Distractor: £35 is for Silver, £48 is for Gold"
+    },
+    {
+      "q": 5,
+      "prompt": "First induction session day: ________",
+      "answer": "Thursday",
+      "note": "Distractor: Tuesday suggested first, caller switches to Thursday"
+    }
+  ],
+  "segments": [
+    {
+      "id": "00_chime",
+      "type": "chime",
+      "duration_sec": 0.35
+    },
+    {
+      "id": "01_narrator_intro",
+      "type": "tts",
+      "speaker": "narrator",
+      "role": "Narrator (UK RP)",
+      "text": "[British English accent, studio narrator, clear, calm, formal] Part one. You will hear a man telephoning a local sports centre to enquire about membership. First, you have some time to look at questions one to five.",
+      "ref_text": "Part one. You will hear a man telephoning a local sports centre to enquire about membership. First, you have some time to look at questions one to five."
+    },
+    {
+      "id": "02_reading_pause",
+      "type": "silence",
+      "duration_sec": 4.0,
+      "exam_duration_sec": 20.0
+    },
+    {
+      "id": "03_narrator_begin",
+      "type": "tts",
+      "speaker": "narrator",
+      "role": "Narrator (UK RP)",
+      "text": "[British English accent, studio narrator, clear, calm] Now listen carefully and answer questions one to five."
+    },
+    {
+      "id": "04_pause_start",
+      "type": "silence",
+      "duration_sec": 0.9
+    },
+    {
+      "id": "05_rec_1",
+      "type": "tts",
+      "speaker": "receptionist",
+      "role": "Receptionist (UK Female)",
+      "text": "[British English accent, polite female receptionist, clear studio voice] Good morning, Riverside Sports Centre, Claire speaking. How can I help you today?",
+      "ref_text": "Good morning, Riverside Sports Centre, Claire speaking. How can I help you today?"
+    },
+    {
+      "id": "05p",
+      "type": "silence",
+      "duration_sec": 0.35
+    },
+    {
+      "id": "06_cal_1",
+      "type": "tts",
+      "speaker": "caller",
+      "role": "Caller (US Male)",
+      "text": "[American English accent, friendly male voice, natural conversational pace] Hi there! I just moved into the neighbourhood and I'd like to sign up for a gym membership.",
+      "ref_text": "Hi there! I just moved into the neighbourhood and I'd like to sign up for a gym membership."
+    },
+    {
+      "id": "06p",
+      "type": "silence",
+      "duration_sec": 0.35
+    },
+    {
+      "id": "07_rec_2",
+      "type": "tts",
+      "speaker": "receptionist",
+      "role": "Receptionist (UK Female)",
+      "text": "[British English accent, polite female receptionist] Lovely, I can take your details right now. Could I have your full name and phone number, please?"
+    },
+    {
+      "id": "07p",
+      "type": "silence",
+      "duration_sec": 0.35
+    },
+    {
+      "id": "08_cal_2",
+      "type": "tts",
+      "speaker": "caller",
+      "role": "Caller (US Male)",
+      "text": "[American English accent, friendly male voice, clear] Sure, it's Daniel Martin. That's M, A, R, T, I, N. And my mobile is oh double-seven four two, eight one nine, three oh five."
+    },
+    {
+      "id": "08p",
+      "type": "silence",
+      "duration_sec": 0.4
+    },
+    {
+      "id": "09_rec_3",
+      "type": "tts",
+      "speaker": "receptionist",
+      "role": "Receptionist (UK Female)",
+      "text": "[British English accent, polite female receptionist] Thank you, Mr Martin. We have two plans: Silver is thirty-five pounds a month for the gym only, while Gold is forty-eight pounds and includes the swimming pool."
+    },
+    {
+      "id": "09p",
+      "type": "silence",
+      "duration_sec": 0.4
+    },
+    {
+      "id": "10_cal_3",
+      "type": "tts",
+      "speaker": "caller",
+      "role": "Caller (US Male)",
+      "text": "[American English accent, thoughtful, natural] Hmm, I was thinking about the Silver plan at first... actually, if the pool is included, let's definitely go with the Gold plan instead."
+    },
+    {
+      "id": "10p",
+      "type": "silence",
+      "duration_sec": 0.35
+    },
+    {
+      "id": "11_rec_4",
+      "type": "tts",
+      "speaker": "receptionist",
+      "role": "Receptionist (UK Female)",
+      "text": "[British English accent, polite female receptionist] Wonderful, Gold at forty-eight pounds a month. We also include a free induction session. Would Tuesday morning work for you?"
+    },
+    {
+      "id": "11p",
+      "type": "silence",
+      "duration_sec": 0.35
+    },
+    {
+      "id": "12_cal_4",
+      "type": "tts",
+      "speaker": "caller",
+      "role": "Caller (US Male)",
+      "text": "[American English accent, polite, slightly apologetic] Oh, sorry, I have a client meeting on Tuesday. Could we make it Thursday morning instead?"
+    },
+    {
+      "id": "12p",
+      "type": "silence",
+      "duration_sec": 0.35
+    },
+    {
+      "id": "13_rec_5",
+      "type": "tts",
+      "speaker": "receptionist",
+      "role": "Receptionist (UK Female)",
+      "text": "[British English accent, warm female receptionist] Thursday at ten o'clock is completely free. You're all booked in, Daniel. See you then!"
+    },
+    {
+      "id": "14_pause_end",
+      "type": "silence",
+      "duration_sec": 2.5,
+      "exam_duration_sec": 30.0
+    },
+    {
+      "id": "15_narrator_outro",
+      "type": "tts",
+      "speaker": "narrator",
+      "role": "Narrator (UK RP)",
+      "text": "[British English accent, studio narrator, clear, calm, formal] That is the end of part one. You now have half a minute to check your answers."
+    }
+  ]
+}
