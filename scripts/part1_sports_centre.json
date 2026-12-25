@@ -5,7 +5,26 @@
     "part": 1,
     "mode": "practice",
     "target_lufs": -16,
-    "model": "fishaudio/drama-3-int4"
+    "language": "English",
+    "voice_design_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "base_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+  },
+  "speakers": {
+    "narrator": {
+      "role": "Narrator (UK RP)",
+      "instruct": "A clear, calm, formal middle-aged British male studio narrator with a polished Received Pronunciation accent, crisp articulation, and steady exam-recording pace.",
+      "sample_text": "You will hear a number of different recordings and you will have to answer questions on what you hear."
+    },
+    "receptionist": {
+      "role": "Receptionist (UK Female)",
+      "instruct": "A polite, warm British female receptionist in her late twenties with a clear standard Southern British accent, friendly tone, and clean studio voice.",
+      "sample_text": "Good morning, Riverside Sports Centre, Claire speaking. How can I help you today?"
+    },
+    "caller": {
+      "role": "Caller (US Male)",
+      "instruct": "A friendly, articulate American male in his late twenties with a natural General American accent, relaxed conversational pace, and clear voice.",
+      "sample_text": "Hi there! I just moved into the neighbourhood and I'd like to sign up for a gym membership."
+    }
   },
   "questions": [
     {
@@ -49,9 +68,7 @@
       "id": "01_narrator_intro",
       "type": "tts",
       "speaker": "narrator",
-      "role": "Narrator (UK RP)",
-      "text": "[British English accent, studio narrator, clear, calm, formal] Part one. You will hear a man telephoning a local sports centre to enquire about membership. First, you have some time to look at questions one to five.",
-      "ref_text": "Part one. You will hear a man telephoning a local sports centre to enquire about membership. First, you have some time to look at questions one to five."
+      "text": "Part one. You will hear a man telephoning a local sports centre to enquire about membership. First, you have some time to look at questions one to five."
     },
     {
       "id": "02_reading_pause",
@@ -63,8 +80,7 @@
       "id": "03_narrator_begin",
       "type": "tts",
       "speaker": "narrator",
-      "role": "Narrator (UK RP)",
-      "text": "[British English accent, studio narrator, clear, calm] Now listen carefully and answer questions one to five."
+      "text": "Now listen carefully and answer questions one to five."
     },
     {
       "id": "04_pause_start",
@@ -75,9 +91,7 @@
       "id": "05_rec_1",
       "type": "tts",
       "speaker": "receptionist",
-      "role": "Receptionist (UK Female)",
-      "text": "[British English accent, polite female receptionist, clear studio voice] Good morning, Riverside Sports Centre, Claire speaking. How can I help you today?",
-      "ref_text": "Good morning, Riverside Sports Centre, Claire speaking. How can I help you today?"
+      "text": "Good morning, Riverside Sports Centre, Claire speaking. How can I help you today?"
     },
     {
       "id": "05p",
@@ -88,9 +102,7 @@
       "id": "06_cal_1",
       "type": "tts",
       "speaker": "caller",
-      "role": "Caller (US Male)",
-      "text": "[American English accent, friendly male voice, natural conversational pace] Hi there! I just moved into the neighbourhood and I'd like to sign up for a gym membership.",
-      "ref_text": "Hi there! I just moved into the neighbourhood and I'd like to sign up for a gym membership."
+      "text": "Hi there! I just moved into the neighbourhood and I'd like to sign up for a gym membership."
     },
     {
       "id": "06p",
@@ -101,8 +113,7 @@
       "id": "07_rec_2",
       "type": "tts",
       "speaker": "receptionist",
-      "role": "Receptionist (UK Female)",
-      "text": "[British English accent, polite female receptionist] Lovely, I can take your details right now. Could I have your full name and phone number, please?"
+      "text": "Lovely, I can take your details right now. Could I have your full name and phone number, please?"
     },
     {
       "id": "07p",
@@ -113,8 +124,7 @@
       "id": "08_cal_2",
       "type": "tts",
       "speaker": "caller",
-      "role": "Caller (US Male)",
-      "text": "[American English accent, friendly male voice, clear] Sure, it's Daniel Martin. That's M, A, R, T, I, N. And my mobile is oh double-seven four two, eight one nine, three oh five."
+      "text": "Sure, it's Daniel Martin. That's M, A, R, T, I, N. And my mobile is oh double-seven four two, eight one nine, three oh five."
     },
     {
       "id": "08p",
@@ -125,8 +135,7 @@
       "id": "09_rec_3",
       "type": "tts",
       "speaker": "receptionist",
-      "role": "Receptionist (UK Female)",
-      "text": "[British English accent, polite female receptionist] Thank you, Mr Martin. We have two plans: Silver is thirty-five pounds a month for the gym only, while Gold is forty-eight pounds and includes the swimming pool."
+      "text": "Thank you, Mr Martin. We have two plans: Silver is thirty-five pounds a month for the gym only, while Gold is forty-eight pounds and includes the swimming pool."
     },
     {
       "id": "09p",
@@ -137,8 +146,7 @@
       "id": "10_cal_3",
       "type": "tts",
       "speaker": "caller",
-      "role": "Caller (US Male)",
-      "text": "[American English accent, thoughtful, natural] Hmm, I was thinking about the Silver plan at first... actually, if the pool is included, let's definitely go with the Gold plan instead."
+      "text": "Hmm, I was thinking about the Silver plan at first... actually, if the pool is included, let's definitely go with the Gold plan instead."
     },
     {
       "id": "10p",
@@ -149,8 +157,7 @@
       "id": "11_rec_4",
       "type": "tts",
       "speaker": "receptionist",
-      "role": "Receptionist (UK Female)",
-      "text": "[British English accent, polite female receptionist] Wonderful, Gold at forty-eight pounds a month. We also include a free induction session. Would Tuesday morning work for you?"
+      "text": "Wonderful, Gold at forty-eight pounds a month. We also include a free induction session. Would Tuesday morning work for you?"
     },
     {
       "id": "11p",
@@ -161,8 +168,7 @@
       "id": "12_cal_4",
       "type": "tts",
       "speaker": "caller",
-      "role": "Caller (US Male)",
-      "text": "[American English accent, polite, slightly apologetic] Oh, sorry, I have a client meeting on Tuesday. Could we make it Thursday morning instead?"
+      "text": "Oh, sorry, I have a client meeting on Tuesday. Could we make it Thursday morning instead?"
     },
     {
       "id": "12p",
@@ -173,8 +179,7 @@
       "id": "13_rec_5",
       "type": "tts",
       "speaker": "receptionist",
-      "role": "Receptionist (UK Female)",
-      "text": "[British English accent, warm female receptionist] Thursday at ten o'clock is completely free. You're all booked in, Daniel. See you then!"
+      "text": "Thursday at ten o'clock is completely free. You're all booked in, Daniel. See you then!"
     },
     {
       "id": "14_pause_end",
@@ -186,8 +191,7 @@
       "id": "15_narrator_outro",
       "type": "tts",
       "speaker": "narrator",
-      "role": "Narrator (UK RP)",
-      "text": "[British English accent, studio narrator, clear, calm, formal] That is the end of part one. You now have half a minute to check your answers."
+      "text": "That is the end of part one. You now have half a minute to check your answers."
     }
   ]
 }

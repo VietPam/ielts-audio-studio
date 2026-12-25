@@ -11,7 +11,7 @@ from ielts_audio.renderer import render_script
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="ielts-audio",
-        description="Generate authentic IELTS Listening audio using Fish Audio Drama 3.",
+        description="Generate authentic IELTS Listening audio using Qwen3-TTS (VoiceDesign -> Base Clone).",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -23,11 +23,6 @@ def build_parser() -> argparse.ArgumentParser:
         help="Directory for episode outputs (use Google Drive path on Colab to persist)",
     )
     p_render.add_argument(
-        "--server-url",
-        default="http://localhost:8000/v1/audio/speech",
-        help="SGLang-Omni /v1/audio/speech endpoint URL",
-    )
-    p_render.add_argument(
         "--mode",
         choices=["practice", "exam"],
         default=None,
@@ -36,12 +31,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_render.add_argument(
         "--voice-bank",
         default=None,
-        help="Optional directory containing voices.json and reference WAV clips",
+        help="Directory for reusable designed voice WAVs + voices.json (defaults to <output-dir>/<episode_id>/voices)",
     )
     p_render.add_argument(
         "--force",
         action="store_true",
         help="Re-render all TTS segments even if cached raw WAVs already exist",
+    )
+    p_render.add_argument(
+        "--redesign-voices",
+        action="store_true",
+        help="Regenerate character anchor voices with VoiceDesign (implies --force)",
     )
     return parser
 
@@ -54,10 +54,10 @@ def main(argv: list[str] | None = None) -> int:
         render_script(
             script_path=args.script,
             output_dir=args.output_dir,
-            server_url=args.server_url,
             mode=args.mode,
             voice_bank_dir=args.voice_bank,
             force=args.force,
+            redesign_voices=args.redesign_voices,
         )
         return 0
 

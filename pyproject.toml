@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ielts-audio-studio"
-version = "0.1.0"
-description = "IELTS Listening audio generator powered by Fish Audio Drama 3 on Google Colab Pro"
+version = "0.2.0"
+description = "IELTS Listening audio generator powered by Qwen3-TTS (VoiceDesign -> Base Clone)"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "requests>=2.31.0",
+    "qwen-tts>=0.0.5",
+    "soundfile>=0.12.1",
 ]
 
 [project.scripts]

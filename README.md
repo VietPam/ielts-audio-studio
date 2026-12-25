@@ -1,10 +1,10 @@
 # IELTS Audio Studio
 
-Pipeline tạo audio **IELTS Listening** chuẩn phòng thu bằng **Fish Audio Drama 3** (`fishaudio/drama-3-int4`) trên **Google Colab Pro (A100)** kết hợp mastering **EBU R128 (-16 LUFS)** qua `ffmpeg`.
+Pipeline tạo audio **IELTS Listening** chuẩn phòng thu bằng **Qwen3-TTS** (`VoiceDesign` → `Base` Clone) trên **Google Colab Pro (A100)** kết hợp mastering **EBU R128 (-16 LUFS)** qua `ffmpeg`.
 
-## Kiến trúc lưu trữ (không bao giờ mất file khi đóng tab Colab)
-- **Git / GitHub**: Lưu toàn bộ source code (`src/`), kịch bản JSON (`scripts/`), và notebook chạy (`notebooks/colab_runner.ipynb`).
-- **Google Drive**: Lưu toàn bộ audio sinh ra (`outputs/`) và kho giọng mẫu (`voice_bank/`). Hỗ trợ **resume tự động** nếu phiên Colab bị ngắt giữa chừng.
+## Luồng hoạt động (2 giai đoạn)
+1. **VoiceDesign** (`Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign`): thiết kế 1 clip giọng mẫu cho từng nhân vật chưa có trong `voice_bank/` dựa trên mô tả ngôn ngữ tự nhiên (`speakers.<name>.instruct`), lưu vĩnh viễn vào `voice_bank/` rồi giải phóng VRAM.
+2. **Base Voice Clone** (`Qwen/Qwen3-TTS-12Hz-1.7B-Base`): gọi `create_voice_clone_prompt` 1 lần/nhân vật để khóa chất giọng nhất quán xuyên suốt toàn bộ hội thoại, render các lượt thoại còn thiếu (`raw/`), sau đó mastering `ffmpeg` (`-16 LUFS`, chime, silence, telephone FX) và xuất WAV/MP3 + `report.json`.
 
 ## Cấu trúc thư mục
 ```text
@@ -14,7 +14,7 @@ ielts-audio-studio/
 │   └── part1_sports_centre.json   # Kịch bản mẫu IELTS Listening Part 1
 └── src/ielts_audio/
     ├── cli.py                     # CLI: python -m ielts_audio render ...
-    ├── renderer.py                # Gọi Drama 3 + Voice Bank + Resume + report.json
+    ├── renderer.py                # Qwen3-TTS VoiceDesign -> Base Clone + Resume + report.json
     └── mastering.py               # ffmpeg: -16 LUFS, chime, silence, telephone FX, WAV/MP3
 ```
 
@@ -23,22 +23,18 @@ ielts-audio-studio/
 # Chế độ luyện tập (khoảng lặng đọc đề ngắn 4s)
 python3 -m ielts_audio render scripts/part1_sports_centre.json \
   --output-dir /content/drive/MyDrive/ielts-audio-studio/outputs \
+  --voice-bank /content/drive/MyDrive/ielts-audio-studio/voice_bank \
   --mode practice
 
-# Chế độ thi thật (khoảng lặng đọc đề 20s / kiểm tra đáp án 30s)
+# Chế độ thi thật (khoảng lặng đọc đề 20s / kiểm tra đáp án 30s — tự tái dùng raw WAV đã cache)
 python3 -m ielts_audio render scripts/part1_sports_centre.json \
   --output-dir /content/drive/MyDrive/ielts-audio-studio/outputs \
+  --voice-bank /content/drive/MyDrive/ielts-audio-studio/voice_bank \
   --mode exam
-```
 
-## Voice Bank tùy chọn (giữ giọng chuẩn cố định qua nhiều bài)
-Tạo file `voice_bank/voices.json` trên Google Drive:
-```json
-{
-  "narrator": {
-    "audio_path": "narrator_uk_rp.wav",
-    "text": "Transcript chính xác của clip giọng mẫu."
-  }
-}
+# Sinh lại giọng mẫu mới bằng VoiceDesign (nếu muốn đổi chất giọng)
+python3 -m ielts_audio render scripts/part1_sports_centre.json \
+  --output-dir /content/drive/MyDrive/ielts-audio-studio/outputs \
+  --voice-bank /content/drive/MyDrive/ielts-audio-studio/voice_bank \
+  --redesign-voices
 ```
-Nếu không truyền `--voice-bank`, pipeline sẽ tự dùng lượt nói đầu tiên của mỗi nhân vật làm reference để giữ giọng nhất quán 100% trong suốt bài.
